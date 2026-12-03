@@ -4,12 +4,12 @@ This repository is part of STEVORA Ecosystem. Read the existing root AGENTS.md a
 
 ## Shared contract
 
-The owner-approved 2026-12-03 backlight rule supersedes all earlier STEVORA backlight bans. Review and remove obsolete client filters in a separate implementation task; updating this document does not mean app behavior has changed.
+The owner-approved 2026-12-04 clarification supersedes all earlier STEVORA backlight bans and any instruction to present backlight entities as independent physical devices. Review and remove obsolete client filters in a separate implementation task; updating this document does not mean app behavior has changed.
 - Keep Home Assistant independent-server onboarding; never hardcode Dunav, URLs, credentials, rooms, or entity IDs.
 - Preserve BG/EN localization and user-defined names; never overwrite manual room/device mapping silently.
 - Distinguish disabled, unavailable, unsupported, hidden and included entities in diagnostics.
 - Maintain the STEVORA premium UI and responsive, accessible layouts, where STEVORA UI is actually implemented.
-- Discover and control backlight entities as ordinary lighting capabilities when actually exposed by the connected Home Assistant server. Support on/off, brightness, color, color temperature and effects only when available and authorized; do not hide backlights by name or force an always-on state. Owner-approved STEVORA policy update: 2026-12-03.
+- Backlight entities are **sub-capabilities of the parent physical device**, not independent Home/Rooms cards. Even if HA exposes a separate light/switch entity, associate it using a confirmed HA device/entity registry link or persisted explicit admin mapping; never infer a parent from names alone. Render supported on/off, brightness, color, color temperature and effects within the **parent's detailed device controls** and honor availability, permissions and HA action support. If parent mapping is unknown, show a diagnostic/unassigned entry in Device & Room Manager (admin-only), without inventing a device card. Standalone physical lights remain standalone devices. Owner clarification: 2026-12-04.
 - Require HA authentication, backend authorization, TLS verification, secure secret handling, and safe failure paths.
 - Avoid breaking changes to Home Panel / Home Hub / Universal Integration contracts; document schema and API changes with compatibility tests.
 - Never assert a feature or build passed without evidence. Report PASS, FAIL or NOT RUN, with exact commands and limitations.
