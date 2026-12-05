@@ -1,3 +1,42 @@
+# STEVORA iOS — legacy / compatibility & CI repository
+
+> **Repository role snapshot: 2026-12-06.** This is the earlier Home Assistant iOS fork carrying STEVORA device and CI experiments. **Current private STEVORA product development is in [stevora-ios-private](https://github.com/stefan1318/stevora-ios-private).**
+
+## What to use this repository for
+
+- Audit the earlier `feature/stevora-os-dev4-ios-sync` integration and the legacy `feature/stevora-ios` product work.
+- Preserve the original AltServer/AltStore install baseline and the unsigned Mac device IPA build/provenance work.
+- Review [CI isolation PR #5](https://github.com/stefan1318/HA_iOS/pull/5) and [unsigned IPA provenance PR #7](https://github.com/stefan1318/HA_iOS/pull/7), both under review rather than shipped by default.
+- Do **not** mistake upstream `main` (Home Assistant for Apple Platforms) for a finished STEVORA IPA, or upstream App Store/TestFlight badges for STEVORA distribution.
+
+## Current development direction
+
+**STEVORA Ecosystem has three user-facing products:** OS, Android and iOS. The OS is the future source of truth for capability discovery, rooms/devices, roles, names and permissions. This older iOS worktree is a compatibility/migration and release-evidence source, **not an independent second iOS product roadmap**. For new UI work and native app changes see [private iOS](https://github.com/stefan1318/stevora-ios-private/pulls).
+
+## Documentation / Wiki
+
+[Wiki home](docs/wiki/Home.md) · [Legacy build and IPA evidence](docs/wiki/Legacy-Build-and-IPA.md) · [Migration and security](docs/wiki/Migration-and-Security.md) · [STEVORA agent supplement](STEVORA_AGENTS.md).
+
+These are versioned source files ready for GitHub Wiki publication. The separate native Wiki has **not** been written by these commits.
+
+## Build and installation caution
+
+This codebase uses `HomeAssistant.xcodeproj`, Swift Packages and Bundler. Find actual schemes with `xcodebuild -list -project HomeAssistant.xcodeproj`. Use a branch-specific workflow to create and inspect an **unsigned `iphoneos` IPA**; no production signing, automatic AltStore install or App Store upload is implied. Check binary architecture, bundle ID, entitlements, checksum and provenance before a physical-device test.
+
+**Current OS backlight design (approved 2026-12-03/04):** a verified parent-device capability, not a standalone UI tile. Older absolute bans in historic policy files are superseded in the active OS specification. Do not claim legacy clients implement the new behavior without testing.
+
+## Related repositories
+
+[STEVORA OS](https://github.com/stefan1318/stevora-home-assistant-apps) · [current private iOS product](https://github.com/stefan1318/stevora-ios-private) · [Android](https://github.com/stefan1318/Ha_android).
+
+**English:** Keep this repository for historical Apple-client integration, reproducible unsigned IPA provenance and compatibility; implement future unified native iOS features in the private STEVORA product repository.
+
+---
+
+## Original upstream Home Assistant README (reference only)
+
+The upstream Apple app documentation and App Store badges below do **not** describe STEVORA product availability.
+
 Home Assistant for Apple Platforms
 =================
 
